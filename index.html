@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Кубок коледжу CS2</title>
+<meta name="claude:search" content="Лендінг реєстрації на відкритий студентський турнір з Counter-Strike 2 для команд усіх курсів коледжу, з прямою трансляцією. Великий заголовок у стилі кіберспортивного постера, таймер у вигляді бомби C4 до закриття реєстрації, п'єдестал з трьома прихованими призами і особиста форма реєстрації гравця з командою або без. Темно-фіолетова сторінка з жовтим і бузковим кольорами коледжу.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Unbounded:wght@700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: an esports event poster for the college, confident and loud, still calm to fill in
+   IDEA a tournament broadcast package: condensed poster type, a C4 countdown, a bracket to the cup
+   PICTURE the C4 panel ticking to Fri 18:00 under a huge headline; lower down, the bracket from courses to grand final
+   COLOUR college violet night #120c26, college yellow #ffd60a, lilac #b9b2ea, white; fixed palette in both themes
+   TYPE Oswald 700 for posters and headings, Unbounded for the LED digits, Manrope for text
+   LAYOUT laptop: headline left with crest and CTA right, C4 across, yellow ticker; phone: crest, headline, CTA, C4 */
+:root{color-scheme:dark;--bg:#120c26;--bg2:#1a1336;--ink:#f6f3ff;--mute:#b9b2ea;--y:#ffd60a;--l:#8f86d9;--card:#1f1842;--line:#352b66;--led:#ff3b2f}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:Oswald,Manrope,sans-serif;font-weight:700;line-height:1;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h2{font-size:clamp(36px,5vw,60px);text-transform:uppercase;margin-bottom:10px}
+h3{font-size:24px;margin-bottom:6px;font-weight:600}
+.sub{color:var(--mute);font-size:17px;max-width:56ch;margin:0 0 28px}
+.band{padding-block:clamp(40px,6vw,88px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:22px;flex-wrap:wrap;padding:10px max(5vw,16px)}
+.logo{font:600 20px Oswald,sans-serif;text-transform:uppercase;text-decoration:none;display:flex;align-items:center;gap:10px;margin-right:auto}
+.logo img{width:38px;height:38px}
+nav .links{display:flex;gap:22px;flex-wrap:wrap}
+nav .links a{text-decoration:none;font-weight:600;font-size:15px;color:var(--mute)}
+nav .links a:hover{color:var(--y)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 28px;border-radius:8px;border:0;background:var(--y);color:#140f00;font:700 19px Oswald,sans-serif;text-transform:uppercase;letter-spacing:.02em;text-decoration:none;cursor:pointer;box-shadow:0 6px 0 #b39400;transition:transform .12s,box-shadow .12s,background .12s}
+.btn:hover{background:#ffe24d}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #b39400}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,.seg label:focus-within{outline:3px solid var(--y);outline-offset:3px}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--l);box-shadow:none}
+.btn.ghost:hover{border-color:var(--y);color:var(--y)}
+.btn.sm{min-height:44px;padding:0 18px;font-size:16px;box-shadow:0 4px 0 #b39400}
+.btn.sm.ghost{box-shadow:none}
+/* hero */
+.hero{position:relative;overflow:hidden;background:radial-gradient(60% 70% at 85% 10%,rgba(143,134,217,.35),transparent 70%),radial-gradient(50% 60% at 0% 100%,rgba(255,214,10,.10),transparent 70%),var(--bg)}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(185,178,234,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(185,178,234,.07) 1px,transparent 1px);background-size:56px 56px;mask-image:linear-gradient(180deg,#000 30%,transparent 95%);pointer-events:none}
+.hero .wrap{position:relative;display:grid;gap:clamp(24px,3vw,40px)}
+.head{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
+.kicker{display:flex;align-items:center;gap:10px;color:var(--mute);font-weight:600;font-size:15px;margin-bottom:16px}
+.kicker i{width:10px;height:10px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 4px rgba(74,222,128,.2)}
+.mega{font-size:clamp(64px,11vw,156px);line-height:.86;text-transform:uppercase;letter-spacing:-.015em}
+.mega span{display:block}
+.mega .y{color:var(--y)}
+.mega .o{color:transparent;-webkit-text-stroke:2px var(--ink)}
+.side{display:grid;gap:18px;justify-items:start;padding-bottom:8px}
+.crest{display:flex;align-items:center;gap:16px}
+.crest img{width:clamp(84px,9vw,112px);height:auto;filter:drop-shadow(0 6px 22px rgba(255,214,10,.3))}
+.crest p{margin:0;font-size:14px;color:var(--mute);line-height:1.4}
+.crest b{display:block;color:var(--ink);font-size:15px}
+.side .lead{margin:0;font-size:18px;line-height:1.5}
+.side .lead b{color:var(--y);white-space:nowrap}
+.cta{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+/* C4 (original) */
+.c4{position:relative;background:linear-gradient(180deg,#2d3128,#1a1c17);border-radius:18px;padding:clamp(16px,2.4vw,28px);box-shadow:0 2px 0 #3d4236 inset,0 18px 0 -10px rgba(0,0,0,.25);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(14px,2vw,28px);align-items:center;color:#d9dccf}
+.screen{position:relative;background:#120806;border:3px solid #3b3f34;border-radius:10px;padding:clamp(12px,2vw,22px) clamp(12px,2vw,26px);box-shadow:inset 0 0 30px rgba(255,59,47,.18)}
+.screen .lbl{font-size:13px;color:#c9b9aa;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.digits{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(6px,1.4vw,18px)}
+.d b{display:block;font:800 clamp(38px,8vw,104px)/1 Unbounded,monospace;color:var(--led);text-shadow:0 0 18px rgba(255,59,47,.55);font-variant-numeric:tabular-nums;text-align:center}
+.d small{display:block;text-align:center;font-size:13px;color:#c9b9aa;margin-top:6px}
+.keypad{display:grid;grid-template-columns:repeat(3,clamp(30px,3.6vw,46px));gap:8px}
+.keypad span{aspect-ratio:1;border-radius:7px;background:linear-gradient(180deg,#4a4f43,#33372e);box-shadow:0 3px 0 #15170f;display:grid;place-items:center;font:700 14px Unbounded,sans-serif;color:#cfd3c3}
+.lamp{width:14px;height:14px;border-radius:50%;background:var(--led);position:absolute;right:16px;top:14px;box-shadow:0 0 12px var(--led);animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:.25}}
+.c4.done .d b{color:#5fd36a;text-shadow:0 0 18px rgba(95,211,106,.5)}
+.c4.done .lamp{background:#5fd36a;box-shadow:0 0 12px #5fd36a;animation:none}
+/* ticker */
+.ticker{background:var(--y);color:#140f00;overflow:hidden;border-block:3px solid #140f00;position:relative}
+.ticker::before,.ticker::after{content:"";position:absolute;top:0;bottom:0;width:28px;z-index:1;background:repeating-linear-gradient(-45deg,#140f00 0 8px,var(--y) 8px 16px)}
+.ticker::before{left:0}.ticker::after{right:0}
+.ticker .run{display:flex;width:max-content;animation:run 38s linear infinite}
+.ticker span{font:700 22px/1 Oswald,sans-serif;text-transform:uppercase;padding:14px 22px;white-space:nowrap;display:flex;align-items:center;gap:22px}
+.ticker span::after{content:"";width:10px;height:10px;background:#140f00;transform:rotate(45deg)}
+@keyframes run{to{transform:translateX(-50%)}}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+.stats div{padding:6px 20px;border-left:2px solid var(--line)}
+.stats div:first-child{border-left:0;padding-left:0}
+.stats b{display:block;font:700 clamp(40px,5vw,64px)/1 Oswald,sans-serif;color:var(--y)}
+.stats span{color:var(--mute);font-size:15px}
+/* bracket */
+.alt{background:var(--bg2)}
+.bracket{display:grid;grid-template-columns:minmax(0,1fr) 48px minmax(0,1.1fr) 48px minmax(0,.9fr);align-items:center}
+.col{display:grid;gap:12px}
+.slot{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;display:flex;align-items:center;gap:14px}
+.slot .n{flex:none;width:48px;height:48px;border-radius:10px;display:grid;place-items:center;font:700 26px Oswald,sans-serif;background:var(--y);color:#140f00}
+.slot:nth-child(2) .n{background:var(--l);color:#fff}
+.slot:nth-child(3) .n{background:#fff;color:var(--bg)}
+.slot b{display:block;font:600 20px Oswald,sans-serif}
+.slot span{color:var(--mute);font-size:14px}
+.link{height:100%;display:grid;place-items:center}
+.link svg{width:100%;height:24px}
+.rr{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.rr h3{color:var(--ink)}
+.rr p{margin:0 0 14px;color:var(--mute);font-size:14px}
+.match{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--line);font:600 18px Oswald,sans-serif}
+.match em{font:600 13px Manrope,sans-serif;color:var(--mute);font-style:normal}
+.final{background:linear-gradient(160deg,#ffe14d,#ffd60a 50%,#e6b800);color:#140f00;border-radius:14px;padding:22px;text-align:center;display:grid;justify-items:center;gap:6px;box-shadow:0 20px 50px -20px rgba(255,214,10,.5)}
+.final svg{width:84px;height:84px}
+.final b{font:700 30px/1 Oswald,sans-serif;text-transform:uppercase}
+.final span{font-weight:700;font-size:15px}
+/* timeline */
+.time{list-style:none;margin:48px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;counter-reset:s}
+.time li{position:relative;padding-top:22px;border-top:2px solid var(--line)}
+.time li::before{content:"";position:absolute;top:-8px;left:0;width:14px;height:14px;border-radius:50%;background:var(--bg2);border:3px solid var(--y)}
+.time li:first-child::before{background:var(--y)}
+.time time{display:block;font:600 15px Manrope,sans-serif;color:var(--y);margin-bottom:4px}
+.time b{display:block;font:600 22px Oswald,sans-serif;margin-bottom:4px}
+.time span{color:var(--mute);font-size:15px}
+/* podium */
+.podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,2vw,22px);align-items:end;max-width:980px;margin:12px auto 0}
+.pcol{display:grid;gap:14px}
+.prize{position:relative;aspect-ratio:1/1;border-radius:16px;background:linear-gradient(160deg,#4a4760,#2c2a3b);border:2px dashed #6d6985;display:grid;place-items:center;align-content:center;gap:4px;text-align:center;padding:12px;overflow:hidden}
+.prize::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(-45deg,rgba(255,255,255,.04) 0 10px,transparent 10px 20px)}
+.prize .qm{position:relative;font:700 clamp(64px,10vw,128px)/1 Oswald,sans-serif;color:#9c99b0;text-shadow:0 4px 0 rgba(0,0,0,.25)}
+.prize .pl{position:relative;font:600 clamp(15px,1.8vw,19px) Oswald,sans-serif;text-transform:uppercase;color:#cfcde0}
+.prize .soon{position:relative;font-size:13px;color:#9c99b0}
+.step{border-radius:12px 12px 0 0;display:grid;place-items:center;align-content:center;text-align:center;padding:14px 8px}
+.step b{font:700 clamp(48px,7vw,88px)/1 Oswald,sans-serif}
+.step span{font:600 15px Manrope,sans-serif;margin-top:4px}
+.p1 .step{height:clamp(150px,18vw,220px);background:linear-gradient(180deg,#ffe14d,#ffd60a 60%,#e6b800);color:#140f00;box-shadow:0 20px 50px -20px rgba(255,214,10,.55)}
+.p2 .step{height:clamp(110px,13vw,160px);background:linear-gradient(180deg,#b9b2ea,#8f86d9);color:#140f00}
+.p3 .step{height:clamp(84px,10vw,120px);background:linear-gradient(180deg,#5b5196,#3d3370);color:#fff}
+.p1 .prize{border-color:#8f8ba6}
+@media(max-width:520px){.prize{border-radius:12px;padding:6px}.prize .soon,.prize .pl{display:none}.step span{font-size:13px}}
+/* platforms */
+.plat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+.card p{margin:0;color:var(--mute)}
+.card ul{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.card li{display:flex;gap:10px;align-items:flex-start}
+.card li::before{content:"";flex:none;width:8px;height:8px;margin-top:9px;background:var(--y);transform:rotate(45deg)}
+.card.main{border-color:var(--y);box-shadow:inset 0 0 0 1px var(--y)}
+.tag{display:inline-block;font:600 14px Oswald,sans-serif;text-transform:uppercase;letter-spacing:.03em;padding:4px 12px;border-radius:6px;background:var(--y);color:#140f00;margin-bottom:14px}
+.tag.o{background:var(--l);color:#fff}
+.maps{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;align-items:center}
+.maps span{font:600 16px Oswald,sans-serif;text-transform:uppercase;padding:6px 14px;border:1px solid var(--line);border-radius:6px;background:var(--card)}
+.maps p{margin:0 8px 0 0;color:var(--mute);font-size:15px}
+.note{font-size:14px;color:var(--mute)}
+/* form */
+.formwrap{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:40px;align-items:start}
+.aside{position:sticky;top:96px}
+.aside p{color:var(--mute)}
+form{display:grid;gap:22px}
+fieldset{border:1px solid var(--line);border-radius:14px;padding:20px;margin:0;background:var(--card);display:grid;gap:16px}
+legend{font:600 22px Oswald,sans-serif;text-transform:uppercase;padding:0 10px;color:var(--y)}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px}
+label{display:block;font-weight:600;font-size:15px}
+label>input,label>select,label>textarea{display:block;margin-top:6px}
+.hint{margin-left:4px}
+em{font-style:normal;color:var(--y)}
+.hint{font-weight:500;color:var(--mute);font-size:13px}
+.q{font-weight:600;font-size:15px;margin-bottom:8px}
+input,select,textarea{font:16px Manrope,sans-serif;color:var(--ink);background:#110b24;border:1.5px solid var(--line);border-radius:9px;padding:11px 12px;min-height:48px;width:100%}
+input:hover,select:hover,textarea:hover{border-color:var(--l)}
+input::placeholder,textarea::placeholder{color:#7d74b8}
+textarea{min-height:90px;resize:vertical}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg label{display:flex;align-items:center;gap:10px;padding:10px 16px;min-height:48px;border:1.5px solid var(--line);border-radius:9px;cursor:pointer;background:#110b24;font-weight:600}
+.seg input{width:18px;height:18px;min-height:0;padding:0;flex:none;accent-color:var(--y)}
+.seg label:has(input:checked){border-color:var(--y);background:color-mix(in srgb,var(--y) 12%,#110b24)}
+.seg.col{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.teamBox{display:grid;gap:14px;border-left:3px solid var(--y);padding-left:14px}
+.teamBox[hidden]{display:none}
+.check{display:flex;gap:12px;align-items:flex-start;font-weight:500}
+.check input{width:22px;height:22px;min-height:0;padding:0;flex:none;margin-top:2px;accent-color:var(--y)}
+.err{color:#ff8f8f;font-weight:700;min-height:1em;margin:0}
+.ok{border:2px solid var(--y);border-radius:14px;padding:24px;background:var(--card)}
+.ok h2{font-size:36px}
+.ok pre{white-space:pre-wrap;background:#110b24;border:1px solid var(--line);border-radius:9px;padding:12px;font-size:14px;max-height:260px;overflow:auto}
+.closed{opacity:.55;pointer-events:none}
+/* faq */
+.faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 40px}
+details{border-top:1px solid var(--line);padding:16px 0}
+summary{cursor:pointer;font:600 20px Oswald,sans-serif;min-height:30px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--y);font-size:26px;line-height:1}
+details[open] summary::after{content:"−"}
+details p{color:var(--mute);margin:8px 0 0}
+footer{background:var(--y);color:#140f00}
+footer .wrap{display:flex;gap:24px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+footer p{margin:0;display:flex;align-items:center;gap:16px;max-width:640px}
+footer strong{display:block;font:700 34px/1 Oswald,sans-serif;text-transform:uppercase;margin-bottom:6px}
+footer img{width:72px;height:72px;flex:none}
+footer .btn{background:#140f00;color:var(--y);box-shadow:0 6px 0 #000}
+footer .btn:hover{background:#2a2156}
+@media(max-width:980px){.bracket{grid-template-columns:minmax(0,1fr);gap:4px}.link{height:40px}.link svg{transform:rotate(90deg);width:40px}.time{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:34px}.formwrap{grid-template-columns:minmax(0,1fr)}.aside{position:static}}
+@media(max-width:780px){.head{grid-template-columns:minmax(0,1fr)}.c4{grid-template-columns:minmax(0,1fr)}.keypad{display:none}.stats{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:18px}.stats div:nth-child(3){border-left:0;padding-left:0}.plat,.faq{grid-template-columns:minmax(0,1fr)}nav .links{display:none}}
+@media(max-width:600px){.side .lead{font-size:17px}.mega .o{-webkit-text-stroke:1.5px var(--ink)}.ticker span{font-size:18px;padding:12px 16px}}
+@media(max-width:420px){.time{grid-template-columns:minmax(0,1fr)}.logo span{display:none}}
+@media(prefers-reduced-motion:reduce){.lamp,.ticker .run{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="#top"><img src="logo.png" alt="Логотип коледжу"><span>Кубок коледжу з CS2</span></a>
+  <div class="links"><a href="#prizes">Призи</a><a href="#format">Формат</a><a href="#play">Де граємо</a><a href="#faq">Питання</a></div>
+  <a class="btn sm" href="#register">Зареєструватися</a>
+</div></nav>
+
+<header class="hero band" id="top">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <div class="kicker"><i></i>Реєстрація відкрита до п'ятниці, 21:00</div>
+        <h1 class="mega"><span>Кубок</span><span class="o">коледжу</span><span>з <span class="y" style="display:inline">CS2</span></span></h1>
+      </div>
+      <div class="side">
+        <div class="crest"><img src="logo.png" alt="Логотип Полтавського фахового коледжу НЮУ імені Ярослава Мудрого"><p><b>Полтавський фаховий коледж</b>НЮУ імені Ярослава Мудрого</p></div>
+        <p class="lead">Відкритий турнір <b>5 на 5</b> для студентів усіх курсів. Збирай свою п'ятірку або реєструйся сам, а команду ми допоможемо знайти. На кону три призові місця, а фінал покажемо в прямому ефірі.</p>
+        <div class="cta"><a class="btn" href="#register">Зареєструватися</a><a class="btn ghost" href="#prizes">Що на кону</a></div>
+      </div>
+    </div>
+
+    <div class="c4" id="c4" role="timer" aria-live="off">
+      <div class="lamp" aria-hidden="true"></div>
+      <div class="screen">
+        <div class="lbl"><span id="tlabel">До закриття реєстрації</span><span>п'ятниця, 11 грудня, 21:00 (Київ)</span></div>
+        <div class="digits">
+          <div class="d"><b id="dd">00</b><small>днів</small></div>
+          <div class="d"><b id="hh">00</b><small>годин</small></div>
+          <div class="d"><b id="mm">00</b><small>хвилин</small></div>
+          <div class="d"><b id="ss">00</b><small>секунд</small></div>
+        </div>
+      </div>
+      <div class="keypad" aria-hidden="true"><span>7</span><span>3</span><span>5</span><span>5</span><span>6</span><span>0</span><span>8</span><span>✱</span><span>#</span></div>
+    </div>
+
+    <div class="stats">
+      <div><b>3</b><span>призові місця</span></div>
+      <div><b>5×5</b><span>рівно п'ятеро в команді</span></div>
+      <div><b>0 ₴</b><span>участь безкоштовна</span></div>
+      <div><b>LIVE</b><span>пряма трансляція матчів</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="ticker" aria-hidden="true"><div class="run" id="run"></div></div>
+
+<section class="band alt" id="prizes"><div class="wrap">
+  <h2>Три місця, три призи</h2>
+  <p class="sub">Без призу з п'єдесталу не піде жодна з трьох найкращих команд. Що саме отримають переможці, поки тримаємо в секреті: відкриємо ближче до фіналу.</p>
+  <div class="podium">
+    <div class="pcol p2">
+      <div class="prize" aria-label="Приз за 2 місце, буде оголошено пізніше"><span class="qm">?</span><span class="pl">Приз за 2 місце</span><span class="soon">відкриємо згодом</span></div>
+      <div class="step"><b>2</b><span>друге місце</span></div>
+    </div>
+    <div class="pcol p1">
+      <div class="prize" aria-label="Приз за 1 місце, буде оголошено пізніше"><span class="qm">?</span><span class="pl">Приз за 1 місце</span><span class="soon">відкриємо згодом</span></div>
+      <div class="step"><b>1</b><span>чемпіони</span></div>
+    </div>
+    <div class="pcol p3">
+      <div class="prize" aria-label="Приз за 3 місце, буде оголошено пізніше"><span class="qm">?</span><span class="pl">Приз за 3 місце</span><span class="soon">відкриємо згодом</span></div>
+      <div class="step"><b>3</b><span>третє місце</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="format"><div class="wrap">
+  <h2>Як пройде турнір</h2>
+  <p class="sub">Грають команди з будь-яких курсів, і в одній п'ятірці можуть бути гравці з різних курсів. Сітку складемо, коли знатимемо, скільки команд зареєструвалось.</p>
+  <ol class="time" style="margin-top:28px">
+    <li><time>до 11 грудня, 21:00</time><b>Реєстрація</b><span>Кожен реєструється сам: з готовою командою або без неї.</span></li>
+    <li><time>після дедлайну</time><b>Склади</b><span>Підтверджуємо готові команди й збираємо нові з тих, хто прийшов сам.</span></li>
+    <li><time>дата уточнюється</time><b>Ігрові дні</b><span>Матчі BO1 на виліт або в групах, залежно від кількості команд.</span></li>
+    <li><time>дата уточнюється</time><b>Фінал</b><span>Фінал BO3 і матч за третє місце у прямому ефірі.</span></li>
+  </ol>
+</div></section>
+
+<section class="band alt" id="play"><div class="wrap">
+  <h2>Де граємо 5 на 5</h2>
+  <p class="sub">Звичайний пошук матчу в CS2 не дасть зібрати дві конкретні п'ятірки, тому всі матчі турніру пройдуть на серверах CYBERSHOKE.</p>
+  <div class="plat">
+    <div class="card main"><span class="tag">Платформа турніру</span><h3>CYBERSHOKE</h3><p>Організатор створює на CYBERSHOKE окремий сервер під кожен матч. Обидві команди заходять туди за посиланням і паролем, а капітани роблять вето карт.</p>
+      <ul><li>Посилання й пароль на сервер капітани отримають у Telegram перед матчем</li><li>Грати можна з дому або з комп'ютерного класу</li></ul></div>
+    <div class="card"><span class="tag o">Що підготувати</span><h3>Перед першою грою</h3><p>Перевір усе заздалегідь, щоб у день матчу не чекати на оновлення.</p>
+      <ul><li>Встановлений і оновлений CS2 у Steam</li><li>Відкритий профіль Steam, щоб ми могли тебе знайти</li><li>Стабільний інтернет і мікрофон для зв'язку з командою</li></ul></div>
+  </div>
+  <div class="maps"><p>Карти через вето капітанів:</p><span>Ancient</span><span>Anubis</span><span>Cache</span><span>Dust II</span><span>Inferno</span><span>Mirage</span><span>Nuke</span></div>
+</div></section>
+
+<section class="band" id="register"><div class="wrap formwrap">
+  <div class="aside">
+    <h2>Реєстрація гравця</h2>
+    <p>Кожен заповнює форму сам за себе. Є команда? Вкажи її назву й тіммейтів, і ми вас об'єднаємо. Немає? Не страшно, зберемо тобі команду з інших гравців.</p>
+    <p>Профіль Steam: відкрий Steam, натисни на свій нік, «Профіль», і скопіюй адресу сторінки.</p>
+    <p class="note">Чернетка зберігається в цьому браузері, тож можна закрити сторінку й повернутися.</p>
+  </div>
+  <div>
+    <form id="f" novalidate>
+      <fieldset><legend>Про тебе</legend>
+        <div class="row">
+          <label>Ім'я та прізвище <em>*</em><input id="name" autocomplete="name"></label>
+          <label>Нікнейм у грі <em>*</em><input id="nick" maxlength="32"></label>
+        </div>
+        <div><div class="q">Курс <em>*</em></div>
+          <div class="seg" role="radiogroup" aria-label="Курс"><label><input type="radio" name="course" value="1 курс">1 курс</label><label><input type="radio" name="course" value="2 курс">2 курс</label><label><input type="radio" name="course" value="3 курс">3 курс</label></div></div>
+        <div class="row">
+          <label>Група <em>*</em><input id="group" placeholder="напр. ПР-21"></label>
+          <label>Telegram <em>*</em><input id="tg" placeholder="@нікнейм"></label>
+        </div>
+        <div class="row">
+          <label>Профіль Steam <em>*</em><input id="steam" inputmode="url" placeholder="steamcommunity.com/id/..."></label>
+          <label>Нік на FACEIT <span class="hint">якщо є</span><input id="faceit"></label>
+        </div>
+        <div class="row">
+          <label>Prime-статус у CS2 <em>*</em><select id="prime"><option value="">Оберіть</option><option>Так, є Prime</option><option>Ні, безкоштовна версія</option><option>Не знаю</option></select></label>
+          <label>Ранг<select id="rank"></select></label>
+        </div>
+        <div><div class="q">Улюблена роль <span class="hint">можна кілька</span></div>
+          <div class="seg" id="roles"></div></div>
+      </fieldset>
+
+      <fieldset><legend>Команда</legend>
+        <div><div class="q">Чи є в тебе команда? <em>*</em></div>
+          <div class="seg col" role="radiogroup" aria-label="Чи є команда">
+            <label><input type="radio" name="hasTeam" value="Так, маємо повну команду">Так, маємо повну команду</label>
+            <label><input type="radio" name="hasTeam" value="Частково, є кілька друзів">Частково, є кілька друзів</label>
+            <label><input type="radio" name="hasTeam" value="Ні, шукаю команду">Ні, шукаю команду</label>
+          </div></div>
+        <div class="teamBox" id="teamBox" hidden>
+          <label>Назва команди <span class="hint">якщо вже є</span><input id="teamName" maxlength="40"></label>
+          <label>З ким граєш <span class="hint">ніки або імена тіммейтів, кожного з нового рядка</span><textarea id="mates" placeholder="vasyl_ak&#10;Олена Коваль, ПР-22"></textarea></label>
+          <p class="note" style="margin:0">Тіммейти мають зареєструватися теж, кожен окремо, і вказати ту саму назву команди.</p>
+        </div>
+        <div><div class="q">На що ти готовий <span class="hint">усе, що підходить</span></div>
+          <div class="seg col" id="opts"></div></div>
+      </fieldset>
+
+      <p class="err" id="err" role="alert"></p>
+      <button class="btn" type="submit" id="send">Зареєструватися</button>
+    </form>
+    <div class="ok" id="ok" hidden>
+      <h2 id="okTitle">Заявку зібрано</h2>
+      <p id="okText"></p>
+      <pre id="summary"></pre>
+      <div class="cta"><a class="btn" id="gform" href="#" target="_blank" rel="noopener" hidden>Надіслати заявку</a><button class="btn sm ghost" type="button" id="copy">Скопіювати заявку</button><button class="btn sm ghost" type="button" id="again">Змінити відповіді</button></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band alt" id="faq"><div class="wrap">
+  <h2>Питання</h2>
+  <div class="faq">
+    <div>
+      <details open><summary>У мене немає команди. Можна грати?</summary><p>Так. Зареєструйся і познач «Ні, шукаю команду». Після закриття реєстрації ми зберемо команди з таких самих гравців, враховуючи ранг і ролі.</p></details>
+      <details><summary>Чи обов'язково купувати CS2?</summary><p>Сам CS2 безкоштовний. Перед іграми ми перевіримо, чи на сервер CYBERSHOKE можна зайти без Prime. Тому просто чесно вкажи у формі, чи є він у тебе.</p></details>
+      <details><summary>Можна грати з друзями з іншого курсу?</summary><p>Так. Турнір відкритий для всіх курсів, тож у команді можуть бути гравці з будь-яких курсів і груп.</p></details>
+    </div>
+    <div>
+      <details><summary>Хто остаточно вирішує склади?</summary><p>Організатори. Ми переглянемо всі заявки, підтвердимо готові команди, зберемо нові й напишемо кожному в Telegram.</p></details>
+      <details><summary>Які будуть призи?</summary><p>Призові всі три місця: перше, друге і третє. Що саме, оголосимо ближче до фіналу, слідкуй за сторінкою.</p></details>
+      <details><summary>Де дивитися матчі?</summary><p>Трансляція буде, а де саме, оголосимо ближче до ігор. Посилання з'явиться тут і в чаті перед першою грою.</p></details>
+    </div>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <p><img src="logo.png" alt=""><span><strong>Кубок коледжу з CS2</strong>Полтавський фаховий коледж НЮУ імені Ярослава Мудрого. Дата ігор і призи уточнюються.</span></p>
+  <a class="btn" href="#register">Зареєструватися</a>
+</div></footer>
+
+<script>
+{
+const DEADLINE = Date.UTC(2026, 11, 11, 19, 0, 0); // 11 Dec 2026 21:00 Kyiv (UTC+2)
+// Google Form that stores applications: paste the form URL and the entry ids from its "Get pre-filled link".
+const GOOGLE_FORM_URL = ""; // e.g. https://docs.google.com/forms/d/e/XXXX/viewform
+const ENTRY = {}; // keys: name, nick, course, group, tg, steam, faceit, prime, rank, roles, hasTeam, teamName, mates, opts
+const RANKS = ["Не знаю / не грав","Premier до 5 000","Premier 5 000–9 999","Premier 10 000–14 999","Premier 15 000–19 999","Premier 20 000+","FACEIT 1–3","FACEIT 4–6","FACEIT 7–8","FACEIT 9–10"];
+const ROLES = ["Entry","Снайпер (AWP)","Підтримка","Люркер","Капітан (IGL)","Будь-яка"];
+const OPTS = ["Готовий грати в команді з новими людьми","Хочу бути капітаном команди","Хочу допомогти з організацією"];
+const $ = id => document.getElementById(id);
+const pad = n => String(n).padStart(2,"0");
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let closed = false;
+const TICK = ["Реєстрація відкрита","Усі курси","5 на 5","3 призові місця","Пряма трансляція","Фінал BO3","Кубок коледжу з CS2"];
+$("run").innerHTML = [...TICK,...TICK,...TICK,...TICK].map(s => `<span>${esc(s)}</span>`).join("");
+
+$("rank").innerHTML = RANKS.map(r => `<option>${esc(r)}</option>`).join("");
+$("roles").innerHTML = ROLES.map(r => `<label><input type="checkbox" name="roles" value="${esc(r)}">${esc(r)}</label>`).join("");
+$("opts").innerHTML = OPTS.map(r => `<label><input type="checkbox" name="opts" value="${esc(r)}">${esc(r)}</label>`).join("");
+
+function tick(){
+  const left = DEADLINE - Date.now();
+  if (left <= 0){
+    closed = true;
+    ["dd","hh","mm","ss"].forEach(i => $(i).textContent = "00");
+    $("c4").classList.add("done");
+    $("tlabel").textContent = "Реєстрацію закрито";
+    $("f").classList.add("closed");
+    $("send").disabled = true;
+    $("send").textContent = "Реєстрацію закрито";
+    return;
+  }
+  const s = Math.floor(left/1000);
+  $("dd").textContent = pad(Math.floor(s/86400));
+  $("hh").textContent = pad(Math.floor(s%86400/3600));
+  $("mm").textContent = pad(Math.floor(s%3600/60));
+  $("ss").textContent = pad(s%60);
+}
+
+const TEXT = ["name","nick","group","tg","steam","faceit","prime","rank","teamName","mates"];
+const radio = n => (document.querySelector(`input[name=${n}]:checked`)||{}).value || "";
+const checks = n => [...document.querySelectorAll(`input[name=${n}]:checked`)].map(x => x.value);
+function collect(){
+  const d = {}; TEXT.forEach(k => d[k] = $(k).value.trim());
+  d.course = radio("course"); d.hasTeam = radio("hasTeam");
+  d.roles = checks("roles"); d.opts = checks("opts");
+  return d;
+}
+function syncTeam(){ const v = radio("hasTeam"); $("teamBox").hidden = !v || v.startsWith("Ні"); }
+const KEY = "cs2cup-player";
+function restore(){
+  let d; try { d = JSON.parse(localStorage.getItem(KEY) || "null"); } catch(e){}
+  if (!d) return;
+  TEXT.forEach(k => { if (d[k] != null) $(k).value = d[k]; });
+  ["course","hasTeam"].forEach(n => { const r = [...document.querySelectorAll(`input[name=${n}]`)].find(x => x.value === d[n]); if (r) r.checked = true; });
+  ["roles","opts"].forEach(n => document.querySelectorAll(`input[name=${n}]`).forEach(x => x.checked = (d[n]||[]).includes(x.value)));
+}
+restore(); syncTeam();
+$("f").addEventListener("input", () => { syncTeam(); try { localStorage.setItem(KEY, JSON.stringify(collect())); } catch(e){} });
+$("f").addEventListener("change", syncTeam);
+
+function validate(d){
+  if (!d.name) return ["name","Вкажи ім'я та прізвище"];
+  if (!d.nick) return ["nick","Вкажи нікнейм"];
+  if (!d.course) return [null,"Обери курс"];
+  if (!d.group) return ["group","Вкажи групу"];
+  if (!d.tg) return ["tg","Вкажи Telegram, щоб ми могли написати"];
+  if (!/steamcommunity\.com\/(id|profiles)\//i.test(d.steam)) return ["steam","Потрібне посилання на профіль Steam"];
+  if (!d.prime) return ["prime","Вкажи, чи є Prime"];
+  if (!d.hasTeam) return [null,"Відповідай, чи є в тебе команда"];
+  if (!d.hasTeam.startsWith("Ні") && !d.teamName && !d.mates) return ["mates","Напиши назву команди або з ким граєш"];
+  return null;
+}
+function values(d){
+  const solo = d.hasTeam.startsWith("Ні");
+  return {name:d.name, nick:d.nick, course:d.course, group:d.group, tg:d.tg, steam:d.steam, faceit:d.faceit, prime:d.prime, rank:d.rank, roles:d.roles, hasTeam:d.hasTeam, teamName:solo?"":d.teamName, mates:solo?"":d.mates, opts:d.opts};
+}
+function summaryText(v){
+  return [`${v.name} (${v.nick}), ${v.course}, група ${v.group}`,`Telegram: ${v.tg}`,`Steam: ${v.steam}`,`FACEIT: ${v.faceit||"—"} | ${v.prime} | ${v.rank}`,`Ролі: ${v.roles.join(", ")||"—"}`,`Команда: ${v.hasTeam}${v.teamName?", «"+v.teamName+"»":""}`,v.mates?`Тіммейти: ${v.mates.replace(/\n+/g,", ")}`:"",`Готовий: ${v.opts.join("; ")||"—"}`].filter(Boolean).join("\n");
+}
+
+$("f").addEventListener("submit", ev => {
+  ev.preventDefault();
+  if (closed) return;
+  const d = collect(), bad = validate(d);
+  $("err").textContent = "";
+  if (bad){ $("err").textContent = bad[1]; if (bad[0]) $(bad[0]).focus(); return; }
+  const v = values(d);
+  $("summary").textContent = summaryText(v);
+  const ready = GOOGLE_FORM_URL.startsWith("https://") && Object.keys(ENTRY).length;
+  if (ready){
+    const q = new URLSearchParams({usp:"pp_url"});
+    Object.entries(ENTRY).forEach(([k,id]) => { const x = v[k]; if (Array.isArray(x)) x.forEach(i => q.append(id, i)); else if (x) q.set(id, x); });
+    $("gform").href = GOOGLE_FORM_URL + "?" + q.toString();
+    $("gform").hidden = false;
+    $("okTitle").textContent = "Останній крок";
+    $("okText").textContent = "Натисни «Надіслати заявку»: відкриється Google Форма з уже заповненими відповідями. Там лише натисни «Надіслати». Без цього кроку заявка не дійде.";
+  } else {
+    $("okTitle").textContent = "Заявку зібрано";
+    $("okText").textContent = "Скопіюй заявку й надішли організатору в Telegram. Ми напишемо тобі після закриття реєстрації.";
+  }
+  $("f").hidden = true; $("ok").hidden = false;
+  $("ok").scrollIntoView({behavior:"smooth",block:"start"});
+});
+$("copy").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText($("summary").textContent); $("copy").textContent = "Скопійовано"; }
+  catch(e){ const r = document.createRange(); r.selectNodeContents($("summary")); const s = getSelection(); s.removeAllRanges(); s.addRange(r); $("copy").textContent = "Виділено, натисни Ctrl+C"; }
+});
+$("again").addEventListener("click", () => { $("ok").hidden = true; $("f").hidden = false; $("copy").textContent = "Скопіювати заявку"; });
+
+tick(); const timer = setInterval(() => { tick(); if (closed) clearInterval(timer); }, 1000);
+}
+</script>
+</body>
+</html>
